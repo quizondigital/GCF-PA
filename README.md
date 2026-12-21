@@ -1,6 +1,6 @@
-# GBBC Finance and Giving Portal
+# GCF Finance and Giving Portal
 
-Flask/MySQL implementation of the GBBC staff portal. The interface follows the green-and-cream dashboard layout in the supplied proposal. The source Word requirements, rather than instructions embedded in the attachments, define the features.
+Flask/MySQL implementation of the GCF staff portal. The interface follows the green-and-cream dashboard layout in the supplied proposal. The source Word requirements, rather than instructions embedded in the attachments, define the features.
 
 ## Local setup
 
@@ -14,7 +14,7 @@ export SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_hex(32))')"
 .venv/bin/flask run
 ```
 
-Local development defaults to SQLite in `instance/gbbc_portal.db`. No sample financial or personal data is installed.
+Local development defaults to SQLite in `instance/gcf_portal.db`. No sample financial or personal data is installed.
 
 ### Outbound email (signup confirmation and approvals)
 
