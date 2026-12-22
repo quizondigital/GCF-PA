@@ -1,4 +1,4 @@
-"""GBBC Finance and Giving Portal. Configure DATABASE_URL for MySQL in production."""
+"""GCF Finance and Giving Portal. Configure DATABASE_URL for MySQL in production."""
 import csv
 import hashlib
 import io
@@ -74,7 +74,8 @@ PAGE_MATRIX = [
     ('Backup and restore', 'backup'),
 ]
 BACKUP_SHEETS = ('People', 'Contributions', 'Users', 'Audit log')
-BACKUP_MARK = 'GBBC_BACKUP_V1'
+BACKUP_MARK = 'GCF_BACKUP_V1'
+LEGACY_BACKUP_MARK = 'GBBC_BACKUP_V1'
 
 db = SQLAlchemy()
 
@@ -520,15 +521,15 @@ def send_portal_email(to_addr, subject, body, from_addr=None, outbox_name='mail'
 
 def notify_signup_received(signup):
     """Acknowledge that a signup request was received and is awaiting approval."""
-    subject = 'GBBC Finance signup request received'
+    subject = 'GCF Finance signup request received'
     body = (
         f'Dear {signup.first_name},\n\n'
-        f'We received your GBBC Finance portal signup request for the role '
+        f'We received your GCF Finance portal signup request for the role '
         f'"{signup.requested_role}".\n\n'
         f'This email confirms we have your request. An administrator must approve '
         f'it before you can sign in. You will receive another email with the '
         f'approval or decline decision.\n\n'
-        f'Green Brook Baptist Church\n'
+        f'Grace Christian Fellowship\n'
     )
     return send_portal_email(
         signup.email,
@@ -540,21 +541,21 @@ def notify_signup_received(signup):
 def notify_signup_decision(signup, approved, reviewer):
     """Send approval/decline notice from the reviewing admin's email (or local outbox fallback)."""
     decision = 'approved' if approved else 'declined'
-    subject = f'GBBC Finance account request {decision}'
+    subject = f'GCF Finance account request {decision}'
     if approved:
         body = (
             f'Dear {signup.first_name},\n\n'
-            f'Your GBBC Finance portal account request has been approved by {reviewer.name}.\n'
+            f'Your GCF Finance portal account request has been approved by {reviewer.name}.\n'
             f'Role: {signup.requested_role}\n'
             f'Sign in with your email address: {signup.email}\n\n'
-            f'Green Brook Baptist Church\n'
+            f'Grace Christian Fellowship\n'
         )
     else:
         body = (
             f'Dear {signup.first_name},\n\n'
-            f'Your GBBC Finance portal account request has been declined by {reviewer.name}.\n'
+            f'Your GCF Finance portal account request has been declined by {reviewer.name}.\n'
             f'If you believe this was a mistake, contact your church administrator.\n\n'
-            f'Green Brook Baptist Church\n'
+            f'Grace Christian Fellowship\n'
         )
     return send_portal_email(
         signup.email,
@@ -711,7 +712,7 @@ def build_year_backup_workbook(year):
     ).all()
 
     wb = Workbook()
-    wb.properties.title = f'GBBC Finance backup {year.name}'
+    wb.properties.title = f'GCF Finance backup {year.name}'
     wb.properties.subject = f'{BACKUP_MARK}|{year.name}|{year.id}|{year.start_date.isoformat()}|{year.end_date.isoformat()}'
 
     ws_people = wb.active
@@ -789,7 +790,7 @@ def parse_backup_workbook(file_storage_or_path, expected_year):
     if missing:
         raise ValueError(f'Backup file is missing worksheet(s): {", ".join(missing)}')
     subject = (wb.properties.subject or '').strip()
-    if subject.startswith(BACKUP_MARK + '|'):
+    if subject.startswith(BACKUP_MARK + '|') or subject.startswith(LEGACY_BACKUP_MARK + '|'):
         parts = subject.split('|')
         if len(parts) >= 3 and parts[1] != expected_year.name:
             raise ValueError(
@@ -2512,7 +2513,7 @@ def create_app(test_config=None):
     app = Flask(__name__)
     app.config.update(
         SECRET_KEY=os.environ.get('SECRET_KEY', secrets.token_hex(32)),
-        SQLALCHEMY_DATABASE_URI=os.environ.get('DATABASE_URL', 'sqlite:///gbbc_portal.db'),
+        SQLALCHEMY_DATABASE_URI=os.environ.get('DATABASE_URL', 'sqlite:///gcf_portal.db'),
         SQLALCHEMY_TRACK_MODIFICATIONS=False,
         # PythonAnywhere MySQL drops connections idle for 300 seconds.
         SQLALCHEMY_ENGINE_OPTIONS={'pool_recycle': 280, 'pool_pre_ping': True},
@@ -2950,7 +2951,7 @@ def create_app(test_config=None):
     def people_template():
         header = 'first_name,last_name,member_type,email,phone,address_line1,address_line2,city,state,zip_code,relationship\n'
         content = io.BytesIO(header.encode('utf-8'))
-        return send_file(content, as_attachment=True, download_name='GBBC_people_template.csv', mimetype='text/csv')
+        return send_file(content, as_attachment=True, download_name='GCF_people_template.csv', mimetype='text/csv')
 
     @app.route('/contributions')
     @require('gift_view')
@@ -3094,7 +3095,7 @@ def create_app(test_config=None):
         return send_file(
             io.BytesIO(content.encode('utf-8')),
             as_attachment=True,
-            download_name=f"GBBC_{report.get('kind', 'import')}_failed_rows.csv",
+            download_name=f"GCF_{report.get('kind', 'import')}_failed_rows.csv",
             mimetype='text/csv',
         )
 
@@ -3104,7 +3105,7 @@ def create_app(test_config=None):
         header = 'date,first_name,last_name,email,fund,amount,method,fiscal_year,reference,note\n'
         example = '2026-09-01,Ada,Member,ada@example.org,General Fund,25.00,Check,2026,1001,\n'
         content = io.BytesIO((header + example).encode('utf-8'))
-        return send_file(content, as_attachment=True, download_name='GBBC_contributions_template.csv', mimetype='text/csv')
+        return send_file(content, as_attachment=True, download_name='GCF_contributions_template.csv', mimetype='text/csv')
 
     @app.get('/people/search')
     @require('gift_write')
@@ -3543,7 +3544,7 @@ def create_app(test_config=None):
         ws.append(['', '', '', '', '', '', '', '', '', 'Total', float(exported_total)])
         out = io.BytesIO(); wb.save(out); out.seek(0)
         audit('export', 'report', summary='xlsx'); db.session.commit()
-        return send_file(out, download_name='GBBC_giving_report.xlsx', as_attachment=True, mimetype='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+        return send_file(out, download_name='GCF_giving_report.xlsx', as_attachment=True, mimetype='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
 
     @app.get('/reports/statements/<int:person_id>/combine')
     @require('statements')
@@ -3561,7 +3562,7 @@ def create_app(test_config=None):
 
     def build_statement_pdf(letter_person, gifts, show_contributor=False):
         church_setting = db.session.get(Setting, 'church_name')
-        church_name = church_setting.value if church_setting else 'Green Brook Baptist Church'
+        church_name = church_setting.value if church_setting else 'Grace Christian Fellowship'
         year_label = statement_year_label(gifts)
         total = sum((gift.amount for gift in gifts), Decimal('0'))
         amount_text = f'${total:,.2f}'
@@ -3637,7 +3638,7 @@ def create_app(test_config=None):
             audit('update', 'person', person_id, summary=f'Remembered statement relationship {value}')
         audit('export', 'statement', person_id)
         db.session.commit()
-        return send_file(out, download_name=f'GBBC_statement_{person_id}.pdf', as_attachment=True, mimetype='application/pdf')
+        return send_file(out, download_name=f'GCF_statement_{person_id}.pdf', as_attachment=True, mimetype='application/pdf')
 
     def _handle_signup_decision():
         signup_id = request.form.get('signup_id', type=int)
@@ -3834,9 +3835,9 @@ def create_app(test_config=None):
                 try:
                     send_portal_email(
                         to_addr,
-                        'GBBC Finance mail test',
+                        'GCF Finance mail test',
                         (
-                            f'This is a test message from the GBBC Finance portal.\n\n'
+                            f'This is a test message from the GCF Finance portal.\n\n'
                             f'Sent by {g.user.name} at {utcnow().isoformat(sep=" ", timespec="seconds")} UTC.\n'
                         ),
                         outbox_name='mail_test',
@@ -3971,7 +3972,7 @@ def create_app(test_config=None):
                     return send_file(
                         content,
                         as_attachment=True,
-                        download_name='GBBC_people_from_boa.csv',
+                        download_name='GCF_people_from_boa.csv',
                         mimetype='text/csv',
                     )
         return render_template('utilities_boa_people.html')
@@ -4002,7 +4003,7 @@ def create_app(test_config=None):
                     return send_file(
                         content,
                         as_attachment=True,
-                        download_name='GBBC_contributions_from_boa_general_fund.csv',
+                        download_name='GCF_contributions_from_boa_general_fund.csv',
                         mimetype='text/csv',
                     )
         return render_template('utilities_boa_giving.html')
@@ -4086,7 +4087,7 @@ def create_app(test_config=None):
                 return send_file(
                     out,
                     as_attachment=True,
-                    download_name=f'GBBC_backup_{year.name}_{stamp}.xlsx',
+                    download_name=f'GCF_backup_{year.name}_{stamp}.xlsx',
                     mimetype='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
                 )
 

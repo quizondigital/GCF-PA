@@ -1,6 +1,6 @@
-# GBBC portal implementation status
+# GCF portal implementation status
 
-This project is a working local Flask implementation of the GBBC Finance and Giving Portal. Its green-and-cream dashboard, sidebar, cards, tables, and logo follow the supplied proposal PDF. It is separate from the older Next.js prototype in `../gbbc-finance-portal` because the requirements specify Flask and MySQL.
+This project is a working local Flask implementation of the GCF Finance and Giving Portal. Its green-and-cream dashboard, sidebar, cards, tables, and logo follow the supplied proposal PDF. It is separate from the older Next.js prototype in `../gbbc-finance-portal` because the requirements specify Flask and MySQL.
 
 ## Implemented
 

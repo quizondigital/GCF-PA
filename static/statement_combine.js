@@ -171,7 +171,7 @@
         var disposition = response.headers.get('Content-Disposition') || '';
         var match = disposition.match(/filename="?([^"]+)"?/);
         return response.blob().then(function (blob) {
-          return { blob: blob, filename: match ? match[1] : 'GBBC_statement.pdf' };
+          return { blob: blob, filename: match ? match[1] : 'GCF_statement.pdf' };
         });
       })
       .then(function (file) {

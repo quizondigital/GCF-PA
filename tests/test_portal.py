@@ -400,7 +400,7 @@ def test_all_primary_pages_render(client):
     for path in paths:
         response = client.get(path)
         assert response.status_code == 200, path
-        assert b'GBBC Finance' in response.data, path
+        assert b'GCF Finance' in response.data, path
     assert client.get('/approvals').status_code == 302
 
 def test_signup_and_admin_approval_flow(client):

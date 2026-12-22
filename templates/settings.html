@@ -15,7 +15,7 @@
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <input type="hidden" name="action" value="save">
       <label>Church name <em>required</em>
-        <input name="church_name" required value="{{ values.get('church_name', 'Green Brook Baptist Church') }}">
+        <input name="church_name" required value="{{ values.get('church_name', 'Grace Christian Fellowship') }}">
       </label>
       <label>Mailing address <em>required</em>
         <input name="church_address" required value="{{ values.get('church_address', '') }}" placeholder="170 Greenbrook Rd., Green Brook, NJ 08812">
