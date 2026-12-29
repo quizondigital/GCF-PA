@@ -7,6 +7,7 @@
   --muted: #5d6b62;
   --card: #ffffff;
   --line: #d9e4d8;
+  --sky: #6a93b5;
 }
 
 * { box-sizing: border-box; }
@@ -97,6 +98,10 @@ main {
   padding: 2.5rem 0 4rem;
 }
 
+.home {
+  background: var(--sky);
+}
+
 .home main {
   width: 100%;
   padding: 0 0 3.5rem;
@@ -121,7 +126,7 @@ main {
   position: absolute;
   inset: auto 0 0;
   height: 7.5rem;
-  background: linear-gradient(to bottom, rgba(246, 241, 230, 0), var(--cream));
+  background: linear-gradient(to bottom, rgba(106, 147, 181, 0), var(--sky));
   pointer-events: none;
 }
 
@@ -131,8 +136,8 @@ main {
   position: relative;
   z-index: 1;
   text-align: center;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid var(--line);
+  background: #fff;
+  border: 1px solid #d5e2ee;
   border-radius: 1.25rem;
   padding: 1.8rem 1.6rem 2rem;
   box-shadow: 0 16px 36px rgba(31, 107, 69, 0.08);
@@ -216,6 +221,28 @@ p, li {
 
 .about-copy p { margin: 0; }
 
+.service-invite {
+  margin-top: 1.5rem;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  padding: 2rem 1.5rem 2.1rem;
+  box-shadow: 0 12px 30px rgba(31, 107, 69, 0.06);
+}
+
+.service-invite h2 {
+  margin: 0 0 0.7rem;
+  font-size: clamp(1.85rem, 4vw, 2.6rem);
+  line-height: 1.2;
+}
+
+.service-invite p {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
 .gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -238,6 +265,32 @@ p, li {
   height: auto;
 }
 
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.contact-grid article {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  padding: 1.6rem 1.5rem;
+  box-shadow: 0 12px 30px rgba(31, 107, 69, 0.06);
+}
+
+.contact-grid p { margin: 0; }
+
+.contact-grid a {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.contact-grid a:hover {
+  text-decoration: underline;
+}
+
 .site-footer {
   border-top: 1px solid var(--line);
   padding: 1.25rem 1rem 2rem;
@@ -247,10 +300,107 @@ p, li {
   font-size: 0.9rem;
 }
 
+.home .site-footer {
+  border-top-color: #547a9a;
+  color: #163044;
+}
+
+.visit-page {
+  background: #333;
+}
+
+.visit-page main {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.scroll-card {
+  height: 145vh;
+}
+
+.scroll-card-panel {
+  position: sticky;
+  top: 4.5rem;
+  height: calc(100vh - 4.5rem);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background-color: #1f1f1f;
+}
+
+.scroll-card-panel::before,
+.scroll-card-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--photo);
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.scroll-card-panel::before {
+  inset: -3rem;
+  background-size: 100% 100%;
+  filter: blur(32px);
+  transform: scale(1.08);
+}
+
+.scroll-card-panel::after {
+  background-size: contain;
+  z-index: 1;
+}
+
+.scroll-card.align-left .scroll-card-panel {
+  justify-content: flex-start;
+}
+
+.scroll-card.align-right .scroll-card-panel {
+  justify-content: flex-end;
+}
+
+.scroll-card-copy {
+  position: relative;
+  z-index: 2;
+  width: min(32rem, calc(100% - 3rem));
+  margin: 0 6vw;
+  padding: 1.7rem 1.5rem 1.8rem;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 1.25rem;
+  box-shadow: 0 16px 36px rgba(16, 28, 22, 0.12);
+}
+
+.scroll-card-copy h1,
+.scroll-card-copy h2,
+.scroll-card-copy p,
+.scroll-card-copy .eyebrow {
+  margin-left: auto;
+  margin-right: auto;
+  opacity: 1;
+}
+
+.scroll-card-copy h1,
+.scroll-card-copy h2 {
+  margin-bottom: 0.75rem;
+}
+
+.scroll-card-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.scroll-card-copy h2 {
+  font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+  line-height: 1.2;
+}
+
 @media (max-width: 760px) {
   .nav-wrap,
   .info-grid,
-  .gallery {
+  .gallery,
+  .contact-grid {
     grid-template-columns: 1fr;
   }
 
@@ -272,5 +422,16 @@ p, li {
   .welcome {
     margin-top: -1.6rem;
     padding: 1.4rem 1.15rem 1.6rem;
+  }
+
+  .scroll-card-panel {
+    top: 9.4rem;
+    height: calc(100vh - 9.4rem);
+  }
+
+  .scroll-card-copy {
+    width: min(18.5rem, calc(100% - 1.5rem));
+    margin: 0 0.75rem;
+    padding: 1.3rem 1.1rem 1.4rem;
   }
 }
