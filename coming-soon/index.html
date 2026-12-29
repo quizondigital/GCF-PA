@@ -4,53 +4,41 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Grace Christian Fellowship</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --green: #1f6b45;
-      --cream: #f6f1e6;
-      --ink: #243028;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      font-family: Georgia, "Times New Roman", serif;
-      background: var(--cream);
-      color: var(--ink);
-    }
-    main {
-      width: min(40rem, calc(100% - 2.5rem));
-      padding: 2.5rem 2rem;
-      text-align: center;
-      background: #fff;
-      border: 1px solid #d9e4d8;
-      border-radius: 1rem;
-      box-shadow: 0 12px 30px rgba(31, 107, 69, 0.08);
-    }
-    p.eyebrow {
-      margin: 0 0 0.75rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-family: Arial, sans-serif;
-      font-size: 0.8rem;
-      color: var(--green);
-    }
-    h1 {
-      margin: 0 0 1rem;
-      font-size: clamp(1.8rem, 4vw, 2.4rem);
-      color: var(--green);
-    }
-    p { margin: 0; line-height: 1.6; font-size: 1.15rem; }
-  </style>
+  <link rel="icon" href="gcf-logo.webp">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="home">
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="gcf-logo.webp" alt="Grace Christian Fellowship logo">
+        <span>
+          <strong>Grace Christian Fellowship</strong>
+          <small>Bethlehem, PA</small>
+        </span>
+      </a>
+      <nav class="menu" aria-label="Main">
+        <a href="about.html">About Us</a>
+        <a href="beliefs.html">What We Believe</a>
+        <a href="visit.html">Visit Us</a>
+      </nav>
+    </div>
+  </header>
+
   <main>
-    <p class="eyebrow">Grace Christian Fellowship</p>
-    <h1>Coming soon</h1>
-    <p>The page is under construction for Grace Christian Fellowship. It's coming soon.</p>
+    <section class="hero-photo" aria-label="Grace Christian Fellowship building">
+      <img src="church.jpg" alt="Grace Christian Fellowship church building in Bethlehem, Pennsylvania">
+    </section>
+
+    <section class="welcome">
+      <p class="eyebrow">Welcome</p>
+      <h1>Grace Christian Fellowship</h1>
+      <p class="lead">Welcome to Grace Christian Fellowship. We are glad you are here. Join us as we worship God, grow in His Word, and share the love of Jesus Christ with one another and with our community.</p>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    580 Bridle Path Rd, Bethlehem, PA 18017 · Sunday worship at 4:30 pm
+  </footer>
 </body>
 </html>
